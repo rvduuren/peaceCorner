@@ -41,6 +41,7 @@ docker compose --profile preview up
 ## Project docs
 
 - `GLOSSARY.md` and `docs/adr/` — domain and architecture decisions
+- `docs/operations.md` — GitHub Pages setup, branch protection, draft publisher, production host (future)
 - `docs/attribution.md` — nuxt-blog template credit
 - `AGENTS.md` — agent workflow pointers
 
