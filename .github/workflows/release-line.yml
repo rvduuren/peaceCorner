@@ -1,0 +1,33 @@
+# Release line quality checks (ADR-0001): lint + static generate on main; no deploy.
+name: Release line
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      NUXT_APP_BASE_URL: /peaceCorner/
+      NUXT_PUBLIC_SITE_URL: https://rvduuren.github.io/peaceCorner
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Static generate
+        run: npm run generate
