@@ -1,0 +1,11 @@
+# Nuxt dev/build outputs
+.output
+.nuxt
+.data
+dist
+# Node dependencies
+node_modules
+# Local env (see .env.example)
+.env
+# System files
+*.log
