@@ -14,4 +14,4 @@ Single-context layout: root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/doma
 
 Static build: `compose.yaml`, `scripts/verify-static-output.sh`; decisions in ADR-0002–0003.
 
-CI: `.github/workflows/release-line.yml` (ADR-0001); preview deploy in ADR-0004.
+CI: `.github/workflows/release-line.yml` (ADR-0001); `.github/workflows/preview-line.yml` (ADR-0004).
