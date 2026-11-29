@@ -212,10 +212,12 @@ def build_body_intro(container: Tag, url: str) -> str:
     return "\n".join(parts).rstrip() + "\n"
 
 
-def migrate() -> None:
-    session = requests.Session()
-    session.headers.update({"User-Agent": "peaceCorner-migrator/1.0"})
+def escape_yaml_double_quoted(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
 
+
+def migrate() -> None:
     for old in BLOGS.glob("*.md"):
         old.unlink()
 
@@ -256,16 +258,13 @@ def migrate() -> None:
 
         tags = TAGS[index]
         tag_yaml = ", ".join(f"'{t}'" for t in tags)
-        def yq(value: str) -> str:
-            escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-            return f'"{escaped}"'
 
         frontmatter = f"""---
-title: {yq(title)}
+title: {escape_yaml_double_quoted(title)}
 date: {synthetic_date(index)}
-description: {yq(description)}
+description: {escape_yaml_double_quoted(description)}
 image: {img_path}
-alt: {yq(title)}
+alt: {escape_yaml_double_quoted(title)}
 ogImage: {img_path}
 tags: [{tag_yaml}]
 published: true
