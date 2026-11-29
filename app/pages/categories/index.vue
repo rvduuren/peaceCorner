@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { makeFirstCharUpper } from '@/utils/helper'
 
-const { data } = await useAsyncData('all-blog-post-by-category', () => queryCollection('content').all())
+const { data } = await useAsyncData('all-blog-post-by-category', () => queryCollection('posts').all())
 
 const allTags = new Map()
 

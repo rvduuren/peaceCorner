@@ -1,82 +1,115 @@
 <script setup lang="ts">
-import { aboutPage, footerData, navbarData, socialLinks } from '~/data'
+import { navbarData, seoData } from '~/data'
+
+const aboutImage = '/about/dsc01037.jpg'
+const aboutImageAlt =
+  'A peace corner display with origami cranes and gentle decorations, from Manna’s work shared on peacecorner.jp.'
+
+const { data: page } = await useAsyncData('about-page', () =>
+  queryCollection('pages').path('/pages/about').first(),
+)
+
+const title = computed(() => page.value?.title ?? 'What is the Peace Corner?')
+const description = computed(
+  () =>
+    page.value?.description ??
+    'Manna’s invitation to create a peace corner at home or school—a quiet wish for peace in every heart.',
+)
 
 useHead({
   title: 'About',
   meta: [
+    { name: 'description', content: description.value },
+    { property: 'og:site_name', content: navbarData.homeTitle },
+    { property: 'og:type', content: 'website' },
     {
-      name: 'description',
-      content: footerData.aboutAuthor,
+      property: 'og:url',
+      content: `${seoData.mySite}/about`,
+    },
+    {
+      property: 'og:title',
+      content: title.value,
+    },
+    {
+      property: 'og:description',
+      content: description.value,
+    },
+    {
+      property: 'og:image',
+      content: `${seoData.mySite}${aboutImage}`,
+    },
+    {
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    },
+    {
+      name: 'twitter:title',
+      content: title.value,
+    },
+    {
+      name: 'twitter:description',
+      content: description.value,
+    },
+    {
+      name: 'twitter:image',
+      content: `${seoData.mySite}${aboutImage}`,
+    },
+  ],
+  link: [
+    {
+      rel: 'canonical',
+      href: `${seoData.mySite}/about`,
     },
   ],
 })
 
-defineOgImageComponent('About', {
-  headline: 'Greetings 👋',
-  title: navbarData.homeTitle,
-  description: 'Dive into web development with me and learn Js, Ts, Vue, Nuxt, Docker, k8s',
-  link: '/riyad.jpg',
+defineOgImageComponent('Test', {
+  headline: navbarData.homeTitle,
+  title: title.value,
+  description: description.value,
+  link: aboutImage,
 })
 </script>
 
 <template>
-  <div class="py-5">
-    <div class="sm:grid grid-cols-8 px-6 py-5 sm:py-9 gap-5 container max-w-5xl mx-auto">
-      <div class="col-span-5 max-w-md">
-        <div class="flex justify-between">
-          <div>
-            <h1 class="text-xl sm:text-4xl pb-2 font-bold">
-              {{ aboutPage.title }}
-            </h1>
+  <div class="py-8 px-6 container max-w-3xl mx-auto">
+    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+      This site shares Manna’s message about peace;
+      <a href="https://peacecorner.jp" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-200">
+        peacecorner.jp
+      </a>
+      is the movement’s home.
+    </p>
 
-            <div class="my-3 space-x-2 md:space-x-3 pb-10">
-              <NuxtLink
-                :to="socialLinks.githubLink"
-                target="_blank"
-                class="px-2 py-1 lg:px-3 lg:py-2 bg-gray-300 text-gray-800 rounded-md dark:bg-slate-700 dark:text-[#F1F2F4]"
-                aria-label="Github"
-              >
-                <Icon name="fa:github" size="1em" class="-translate-y-[-10%]" />
-              </NuxtLink>
-              <NuxtLink
-                :to="socialLinks.linkedinLink"
-                target="_blank"
-                class="px-2 py-1 lg:px-3 lg:py-2 bg-gray-300 text-gray-800 rounded-md dark:bg-slate-700 dark:text-[#F1F2F4]"
-                aria-label="LinkedIn"
-              >
-                <Icon name="fa:linkedin-square" size="1em" class="-translate-y-[-10%]" />
-              </NuxtLink>
-              <NuxtLink
-                :to="socialLinks.twitterLink"
-                target="_blank"
-                class="px-2 py-1 lg:px-3 lg:py-2 bg-gray-300 text-gray-800 rounded-md dark:bg-slate-700 dark:text-[#F1F2F4]"
-                aria-label="Twitter"
-              >
-                <Icon name="fa:twitter-square" size="1em" class="-translate-y-[-10%]" />
-              </NuxtLink>
-              <NuxtLink
-                :to="socialLinks.stackoverflowLink"
-                target="_blank"
-                class="px-2 py-1 lg:px-3 lg:py-2 bg-gray-300 text-gray-800 rounded-md dark:bg-slate-700 dark:text-[#F1F2F4]"
-                aria-label="StackOverflow"
-              >
-                <Icon name="fa:stack-overflow" size="1em" class="-translate-y-[-10%]" />
-              </NuxtLink>
-            </div>
-          </div>
-          <div class="sm:hidden block col-span-3 pb-5 dark:text-[#F1F2F4]">
-            <NuxtImg src="/riyad.jpg" width="125" height="115" quality="50" class="rounded-md" />
-          </div>
-        </div>
-        <h3 class="text-base sm:text-3xl font-semibold pb-7 sm:pb-12">
-          {{ aboutPage.description }}
-        </h3>
+    <h1 class="text-2xl sm:text-4xl font-bold text-black dark:text-zinc-100 mb-8">
+      What is the Peace Corner?
+    </h1>
 
-        <p>{{ aboutPage.aboutMe }}</p>
-      </div>
-      <div class="hidden sm:block col-span-3">
-        <NuxtImg src="/riyad.jpg" width="450" height="500" quality="50" class="rounded-md" />
-      </div>
+    <figure class="mb-10">
+      <NuxtImg
+        :src="aboutImage"
+        width="1024"
+        height="683"
+        sizes="(max-width: 768px) 100vw, 672px"
+        quality="80"
+        class="rounded-lg w-full h-auto"
+        :alt="aboutImageAlt"
+      />
+      <figcaption class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+        Photograph and letter from
+        <a href="https://peacecorner.jp/about" class="underline underline-offset-2">peacecorner.jp</a>
+        / Manna (Marten Sale Brouwer).
+      </figcaption>
+    </figure>
+
+    <div
+      class="prose prose-sm sm:prose-base md:prose-lg prose-zinc dark:prose-invert max-w-none prose-a:no-underline prose-a:underline-offset-2 hover:prose-a:underline"
+    >
+      <ContentRenderer v-if="page" :value="page">
+        <template #empty>
+          <p>No content found.</p>
+        </template>
+      </ContentRenderer>
     </div>
   </div>
 </template>

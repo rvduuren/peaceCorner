@@ -13,7 +13,7 @@ const category = computed(() => {
 })
 
 const { data } = await useAsyncData(`category-data-${category.value}`, () =>
-  queryCollection('content')
+  queryCollection('posts')
     .all()
     .then((articles) =>
       articles.filter((article) => {

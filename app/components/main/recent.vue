@@ -11,7 +11,7 @@ function parseCustomDate(dateStr: string): Date {
 
 // Get Last 6 Publish Post from the content/blog directory
 const { data } = await useAsyncData('recent-post', () =>
-  queryCollection('content')
+  queryCollection('posts')
     .all()
     .then((data) => {
       return data

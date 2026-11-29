@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { path } = useRoute()
-const articles = await queryCollection('content').path(path).first()
+const articles = await queryCollection('posts').path(path).first()
 
 const links = articles?.body?.toc?.links || []
 </script>
