@@ -33,7 +33,7 @@ interface ContentItem {
 
 const { path } = useRoute()
 
-const { data: articles, error } = await useAsyncData(`blog-post-${path}`, () => queryCollection('content').path(path).first())
+const { data: articles, error } = await useAsyncData(`blog-post-${path}`, () => queryCollection('posts').path(path).first())
 
 if (error.value) navigateTo('/404')
 

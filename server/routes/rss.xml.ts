@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'content-type', 'text/xml')
   const { public: publicConfig } = useRuntimeConfig()
   const basePath = publicConfig.siteUrl
-  const docs = await queryCollection(event, 'content').all()
+  const docs = await queryCollection(event, 'posts').all()
   const feed = new Feed({
     title: 'Peace Corner',
     description: 'Peace Corner — a personal blog and quiet corner on the web.',

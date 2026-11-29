@@ -2,7 +2,7 @@
 import Fuse from 'fuse.js'
 import type { BlogPost } from '~/types/blog'
 
-const { data } = await useAsyncData('all-blog-post', () => queryCollection('content').all())
+const { data } = await useAsyncData('all-blog-post', () => queryCollection('posts').all())
 
 const elementPerPage = ref(5)
 const pageNumber = ref(1)

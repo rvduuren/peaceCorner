@@ -5,8 +5,12 @@ A personal blog and quiet corner on the web: prose and posts published first to 
 ## Language
 
 **Peace Corner**:
-The blog and its editorial identity—the name readers see in titles and metadata.
+This publication site (the blog and its editorial identity)—the name readers see in titles and metadata. Not the same as the movement’s main site at peacecorner.jp.
 _Avoid_: peaceCorner (as a proper noun in user-facing copy), Nuxt Blog
+
+**peace corner**:
+The practice Manna describes: a simple space at home or school for peace—origami, art, stories, and a quiet wish for inspiration—not this repository or its GitHub Pages preview by itself.
+_Avoid_: Peace Corner (when meaning only the physical or spiritual practice, not this site)
 
 **Post**:
 A single piece of published writing, usually authored as markdown under the blog’s content collection.

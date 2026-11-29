@@ -31,13 +31,6 @@ export const categoryPage = {
   description: 'Topics drawn from tags on individual posts.',
 }
 
-export const aboutPage = {
-  title: 'Peace Corner',
-  description: 'A personal blog and quiet corner on the web.',
-  aboutMe:
-    'Peace Corner is where I publish writing before a dedicated production host exists. Posts ship to the public preview first; the release line keeps quality checks honest.',
-}
-
 export const seoData = {
   title: 'Peace Corner',
   ogTitle: 'Peace Corner',
