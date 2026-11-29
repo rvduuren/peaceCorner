@@ -19,6 +19,8 @@ The repository cannot flip this switch via checked-in automation; an owner with 
 
 After this step, the next push to `preview` should build and publish the **public preview**. Until Pages uses the Actions source, preview deploy jobs may fail even when the workflow is correct.
 
+Concurrent pushes to `preview` cancel older in-progress **Preview line** runs so the live site reflects the latest commit (see ADR-0004).
+
 **Verify:** **Actions** → open a **Preview line** run on a `preview` push → the `deploy` job should finish and **Settings → Pages** should show a recent deployment URL.
 
 ## Recommended release line protection (document only)
