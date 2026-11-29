@@ -1,0 +1,84 @@
+import { seoData } from './app/data'
+import { publicSiteUrl, siteConfigOrigin } from './site-env'
+
+const siteUrl = publicSiteUrl()
+const siteOrigin = siteConfigOrigin()
+const appBaseURL = process.env.NUXT_APP_BASE_URL ?? '/'
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: '2024-09-30',
+
+  runtimeConfig: {
+    public: {
+      siteUrl,
+    },
+  },
+
+  modules: [
+    '@nuxt/icon',
+    '@nuxt/image',
+    '@nuxt/fonts',
+    '@nuxt/eslint',
+    '@vueuse/nuxt',
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap',
+    'nuxt-og-image',
+    '@nuxt/content',
+    '@nuxtjs/color-mode',
+    '@nuxtjs/tailwindcss',
+    '@formkit/auto-animate',
+    '@stefanobartoletti/nuxt-social-share',
+  ],
+
+  app: {
+    baseURL: appBaseURL,
+    head: {
+      charset: 'utf-16',
+      viewport: 'width=device-width,initial-scale=1',
+      title: seoData.title,
+      titleTemplate: `%s - ${seoData.title}`,
+    },
+    pageTransition: { name: 'page', mode: 'out-in' },
+    layoutTransition: { name: 'layout', mode: 'out-in' },
+  },
+
+  site: {
+    url: siteOrigin,
+    name: 'Peace Corner',
+  },
+
+  robots: {
+    robotsTxt: false,
+  },
+
+  typescript: {
+    strict: true,
+  },
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/rss.xml'],
+    },
+  },
+
+  colorMode: {
+    classSuffix: '',
+    preference: 'dark',
+    fallback: 'light',
+  },
+
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          theme: 'dracula',
+        },
+      },
+    },
+    experimental: {
+      nativeSqlite: true,
+    },
+  },
+})
