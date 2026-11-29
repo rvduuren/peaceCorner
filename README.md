@@ -20,6 +20,22 @@ npm run generate
 
 Publishable output is under `.output/public`.
 
+## Docker Compose (reproducible build)
+
+Same production env vars as above, pinned Node 22 (`docs/adr/0003-docker-compose-build-and-local-preview.md`):
+
+```bash
+docker compose run --rm build
+npm run verify:static
+```
+
+Optional local smoke server (GitHub Pages path `/peaceCorner/`; not the same as `npm run preview`):
+
+```bash
+docker compose --profile preview up
+# open http://localhost:8080/peaceCorner/
+```
+
 ## Project docs
 
 - `GLOSSARY.md` and `docs/adr/` — domain and architecture decisions

@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --check ./",
-    "format:fix": "prettier --write ./"
+    "format:fix": "prettier --write ./",
+    "verify:static": "bash scripts/verify-static-output.sh",
+    "check": "npm run lint && npm run verify:static"
   },
   "devDependencies": {
     "@formkit/auto-animate": "^0.9.0",
