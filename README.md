@@ -29,6 +29,8 @@ docker compose run --rm build
 npm run verify:static
 ```
 
+If a host `npm run generate` fails with permission errors on `.output/` after Compose wrote that tree, remove `.output` or fix ownership (`chown -R "$(id -un)":"$(id -gn)" .output`) before running generate on the host again.
+
 Optional local smoke server (GitHub Pages path `/peaceCorner/`; not the same as `npm run preview`):
 
 ```bash
