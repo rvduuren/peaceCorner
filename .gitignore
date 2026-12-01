@@ -10,3 +10,7 @@ node_modules
 .env
 # System files
 *.log
+
+# One-off migration venv (scripts/migrate-peace-stories.py)
+.migrate-venv
+__pycache__/

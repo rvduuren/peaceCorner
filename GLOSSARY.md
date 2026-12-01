@@ -16,6 +16,10 @@ _Avoid_: Peace Corner (when meaning only the physical or spiritual practice, not
 A single piece of published writing, usually authored as markdown under the blog’s content collection.
 _Avoid_: Article, entry, blog item
 
+**Story**:
+A reader-facing item in Manna’s **Fold of Peace** canon on this site—the introduction plus the numbered Peace Stories (indices 0–22) mirrored from [peacecorner.jp](https://peacecorner.jp/peace-stories/). Every Story is stored and routed as a **Post** in the blogs content collection; the term **Story** names the editorial canon, while **Post** is the technical collection term.
+_Avoid_: Article, blog post (when meaning only Fold of Peace canon)
+
 **Release line**:
 The branch and quality bar that represent “ready for production”; today it runs automated checks only, with live production hosting planned later.
 _Avoid_: main (when speaking to non-developers), production branch
