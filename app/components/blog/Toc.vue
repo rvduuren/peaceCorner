@@ -7,6 +7,7 @@ const links = articles?.body?.toc?.links || []
 
 <template>
   <div
+    v-if="links.length > 0"
     class="fixed top-28 right-[max(2rem,calc((100vw-1024px)/2-300px))] w-56 hidden xl:block max-h-[calc(100vh-8rem)] overflow-y-auto"
   >
     <div class="border dark:border-gray-800 p-3 rounded-md dark:bg-slate-900 bg-white/90 backdrop-blur-sm shadow-lg">
