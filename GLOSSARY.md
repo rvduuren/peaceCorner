@@ -20,6 +20,10 @@ _Avoid_: Article, entry, blog item
 A reader-facing item in Manna’s **Fold of Peace** canon on this site—the introduction plus the numbered Peace Stories (indices 0–22) mirrored from [peacecorner.jp](https://peacecorner.jp/peace-stories/). Every Story is stored and routed as a **Post** in the blogs content collection; the term **Story** names the editorial canon, while **Post** is the technical collection term.
 _Avoid_: Article, blog post (when meaning only Fold of Peace canon)
 
+**Story index**:
+The introduction Story (index 0)—the Fold of Peace hub Post that lists and links Stories 1–22 in numeric order. Story 0 is the hub; it is not a row in that list.
+_Avoid_: chapter list, table of contents page (when meaning only this hub section)
+
 **Release line**:
 The branch and quality bar that represent “ready for production”; today it runs automated checks only, with live production hosting planned later.
 _Avoid_: main (when speaking to non-developers), production branch
