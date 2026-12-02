@@ -38,7 +38,7 @@ const featured = computed(() => {
     v-if="featured"
     :to="featured.path"
     :aria-label="featured.title"
-    class="group block aspect-square w-full max-w-sm"
+    class="group mx-auto block aspect-square w-full max-w-sm sm:mx-0 sm:max-w-xs"
   >
     <NuxtImg
       class="h-full w-full rounded-2xl object-cover shadow-lg transition-all duration-500 group-hover:scale-[1.02]"

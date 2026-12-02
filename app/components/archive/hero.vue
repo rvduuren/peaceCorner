@@ -4,7 +4,7 @@ import { blogsPage } from '~/data'
 
 <template>
   <div class="container mx-auto mb-5">
-    <div class="grid grid-cols-1 sm:grid-cols-2 items-center">
+    <div class="grid grid-cols-1 items-center sm:grid-cols-2 sm:items-start">
       <div class="px-6">
         <h1 class="text-black dark:text-zinc-300 font-semibold leading-tight text-4xl md:text-5xl my-5">
           {{ blogsPage.title }}
@@ -13,7 +13,7 @@ import { blogsPage } from '~/data'
           {{ blogsPage.description }}
         </p>
       </div>
-      <div class="px-6 justify-self-center w-full max-w-sm">
+      <div class="w-full max-w-sm justify-self-center px-6 sm:ml-auto sm:max-w-none sm:justify-self-end sm:pt-4">
         <HeroTeaser seed="blogs" />
       </div>
     </div>
