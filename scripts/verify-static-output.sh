@@ -107,3 +107,46 @@ if [[ "${story_routes}" -lt 23 ]]; then
 fi
 
 echo "ok: blogs output matches Fold of Peace migration expectations"
+
+categories_index="${public}/categories/index.html"
+if [[ ! -f "${categories_index}" ]]; then
+  echo "missing ${categories_index}" >&2
+  exit 1
+fi
+
+hero_pages=(
+  "${index}"
+  "${blogs_index}"
+  "${categories_index}"
+)
+
+for hero_html in "${hero_pages[@]}"; do
+  hero_body="$(cat "${hero_html}")"
+  if grep -qF 'freepik--' <<<"${hero_body}"; then
+    echo "unexpected legacy dog SVG (freepik) in ${hero_html}" >&2
+    exit 1
+  fi
+  if ! grep -qE '/peaceCorner/blogs/|href="/blogs/' <<<"${hero_body}"; then
+    echo "expected hero teaser link into blogs in ${hero_html}" >&2
+    exit 1
+  fi
+  if ! grep -qiE '<img[^>]+|/_ipx/|blogs-img/' <<<"${hero_body}"; then
+    echo "expected hero teaser image in ${hero_html}" >&2
+    exit 1
+  fi
+done
+
+echo "ok: hero teasers present on home, blogs, and categories index pages"
+
+home_hero_link="$(grep -oE 'href="[^"]*blogs/[^"]*"' "${index}" | head -n 1 || true)"
+blogs_hero_link="$(grep -oE 'href="[^"]*blogs/[^"]*"' "${blogs_index}" | head -n 1 || true)"
+categories_hero_link="$(grep -oE 'href="[^"]*blogs/[^"]*"' "${categories_index}" | head -n 1 || true)"
+
+if [[ -n "${home_hero_link}" && -n "${blogs_hero_link}" && -n "${categories_hero_link}" ]]; then
+  if [[ "${home_hero_link}" == "${blogs_hero_link}" && "${blogs_hero_link}" == "${categories_hero_link}" ]]; then
+    echo "expected independent hero seeds (three pages should not all link to the same post when pool has multiple posts)" >&2
+    exit 1
+  fi
+fi
+
+echo "ok: hero teaser seeds differ across list-page heroes"

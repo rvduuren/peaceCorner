@@ -13,8 +13,8 @@ import { homePage } from '~/data'
           {{ homePage.description }}
         </p>
       </div>
-      <div class="px-6 justify-self-center">
-        <LogoDog />
+      <div class="px-6 justify-self-center w-full max-w-sm">
+        <HeroTeaser seed="home" />
       </div>
     </div>
   </div>
